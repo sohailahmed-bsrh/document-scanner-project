@@ -1,104 +1,174 @@
-# Intelligent Computer Vision Document Scanner Pro
-
-[![OpenCV](https://img.shields.io/badge/Computer%20Vision-OpenCV%204.8-5C3EE8.svg)](https://opencv.org/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![NumPy](https://img.shields.io/badge/Math-NumPy-013243.svg)](https://numpy.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
-
 <div align="center">
-  <img src="https://raw.githubusercontent.com/sohailahmed-bsrh/myportfolio/main/assets/images/thumbnail/document-scanner.jpeg" width="850" alt="Document Scanner Preview" style="border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);"/>
+
+<h1>Document Scanner Pro Studio</h1>
+
+<img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=800&size=22&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=800&lines=Advanced+Computer+Vision+%26+Image+Processing;100%25+On-Premise+Privacy+Architecture;Mathematical+Perspective+Rectification;Document+Digitization+Pipeline" alt="Typing Header" />
+
+<p><strong>Enterprise-Grade On-Premise Computer Vision Document Digitization Engine</strong></p>
+
+<p>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=python,opencv,fastapi,js,html,css,github&theme=dark" alt="Skills" /></a>
+</p>
+
+<p>
+  <a href="#overview">Overview</a> &bull;
+  <a href="#system-architecture">Architecture</a> &bull;
+  <a href="#visual-showcase-gallery">Visual Gallery</a> &bull;
+  <a href="#core-capabilities">Capabilities</a> &bull;
+  <a href="#installation--setup">Installation</a> &bull;
+  <a href="#author--contact-information">Author</a>
+</p>
+
 </div>
 
-## System Overview
-The **Intelligent Computer Vision Document Scanner** is an algorithmic image transformation pipeline that automatically detects paper document boundaries from arbitrary smartphone photos, corrects geometric perspective distortion, removes shadows, and sharpens text readability into clean, professional scan-quality digital assets.
+---
+## Overview
+
+Document Scanner Pro Studio is an on-premise computer vision application engineered to digitize physical documents with mathematical precision. Built using classical computer vision algorithms (OpenCV, NumPy) rather than remote cloud APIs, the system provides complete on-device data privacy, low-latency processing, and deterministic image transformations.
+
+The processing pipeline applies LAB color space transformations, Canny edge detection, adaptive Gaussian thresholding, and affine perspective warps to detect document perimeters, rectify geometric skew, and produce publication-ready binarized scans.
 
 ---
 
-## Geometric Transformation Pipeline
+## Visual Showcase Gallery
+
+### Application Interface & Interaction
+<table width="100%" align="center">
+  <tr>
+    <td width="50%" align="center"><b>Dashboard & Ingestion Zone</b><br><sub>Document file selection and high-resolution camera intake.</sub></td>
+    <td width="50%" align="center"><b>Interactive Quad Corner Warping</b><br><sub>Real-time spatial mapping with manual corner coordinates.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150313.png" alt="Dashboard Screen" width="460"/></td>
+    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150447.png" alt="Crop Screen" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Scan History & Batch Operations</b><br><sub>Persistent history catalog with multi-page compilation.</sub></td>
+    <td width="50%" align="center"><b>Document Preview & Zoom Canvas</b><br><sub>High-resolution raster inspection of digitized documents.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150506.png" alt="History Screen" width="460"/></td>
+    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150524.png" alt="Preview Screen" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Algorithmic Filter Controls</b><br><sub>Parametric adjustments for contrast, exposure, and sharpness.</sub></td>
+    <td width="50%" align="center"><b>PDF Batch Export Configuration</b><br><sub>Page order arrangement and PDF compilation settings.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150536.png" alt="Filter Controls" width="460"/></td>
+    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150552.png" alt="Export Config" width="460"/></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Export Confirmation & File Download Modal</b><br><sub>Instant high-fidelity download of transformed documents.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="screenshot/Screenshot%202026-08-05%20150609.png" alt="Download Modal" width="650"/></td>
+  </tr>
+</table>
+
+### Image Enhancement Output Benchmarks
+<table width="100%" align="center">
+  <tr>
+    <td width="50%" align="center"><b>Magic Color 2.0 Whitening</b><br><sub>Background illumination correction preserving ink integrity.</sub></td>
+    <td width="50%" align="center"><b>High-Contrast B&W (OCR-Ready)</b><br><sub>Adaptive Gaussian thresholding optimized for downstream text extraction.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="dataset/output_images/mydoc3_camscanner_magic_color.jpg" alt="Magic Color Output" width="460"/></td>
+    <td align="center"><img src="dataset/output_images/mydoc4_high_contrast_bandw.jpg" alt="High Contrast Output" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Clean Original Rectification</b><br><sub>Perspective warp without destructive color remapping.</sub></td>
+    <td width="50%" align="center"><b>Grayscale Normalization</b><br><sub>Single-channel luminosity mapping for document archiving.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="dataset/output_images/mydoc1_magic_color.jpg" alt="Magic Color 1" width="460"/></td>
+    <td align="center"><img src="dataset/output_images/mydoc1_grayscale.jpg" alt="Grayscale 1" width="460"/></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Multi-Filter Diagnostic Grid</b><br><sub>Direct comparative matrix of all algorithmic enhancement modes.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="dataset/output_images/camscanner_grid_mydoc5.png" alt="Diagnostic Grid" width="750"/></td>
+  </tr>
+</table>
+
+---
+
+## System Architecture
 
 ```mermaid
-flowchart LR
-    A[Uncalibrated Mobile Photo] --> B[Grayscale Conversion & Gaussian Blur 5x5]
-    B --> C[Canny Edge Detection 75/200]
-    C --> D[Contour Approximation & 4-Point Polygon Extraction]
-    D --> E[Perspective Warp Matrix Transform cv2.getPerspectiveTransform]
-    E --> F[Adaptive Gaussian Thresholding Text Enhancement]
-    F --> G[Crisp PDF / JPEG Document Output]
+flowchart TD
+    A[Camera Capture / Image File Upload] --> B[Preprocessing & LAB Color Space Transform]
+    B --> C[Bilateral Filtering & Canny Edge Detection]
+    C --> D[Contour Extraction & Quadrilateral Hull Sorting]
+    D --> E[Four-Point Perspective Warp Transformation]
+    E --> F[Adaptive Thresholding & CLAHE Color Enhancement]
+    F --> G[Multi-Page PDF Compiler & Local Storage]
+    F --> H[RESTful JSON & Binary Response Streaming]
 ```
 
 ---
 
-## Core Algorithmic Capabilities
+## Core Capabilities
 
-1. **Automatic Four-Point Polygon Edge Detection**:
-   - Uses Douglas-Peucker contour approximation to locate the 4 corners of target paper sheets even on noisy backgrounds (wooden desks, fabric, tables).
-
-2. **Homography & Perspective Transformation**:
-   - Calculates the top-down bird-eye view transformation matrix to rectify skewed angles and geometric warping.
-
-3. **Binarization & Contrast Normalization**:
-   - Applies local adaptive Gaussian thresholding to isolate handwriting and printed text while canceling non-uniform shadows and lighting glare.
+- **Four-Tier Perimeter Detector**: Multi-stage detection combining morphological gradient filtering, Canny edge detection, and convex hull area evaluation to isolate document boundaries under skewed lighting.
+- **Perspective Rectification**: Automated four-point homography and affine warp mapping skew angles into standardized orthogonal document matrices.
+- **Interactive Spatial Coordinate Mapping**: Frontend HTML5 Canvas enables precise corner adjustment, passing normalized coordinate vectors to the FastAPI image processor.
+- **Mathematical Enhancement Modes**: Includes Magic Color Whitening, High-Contrast Binarization, Otsu Global Thresholding, and Adaptive Gaussian Binarization.
 
 ---
 
-## Comparative Visual Demonstration
+## Technology Stack
 
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%" align="center">
-        <img src="dataset/input_images/mydoc1.jpg" width="100%" alt="Raw Skewed Input Photo"/>
-        <br/><b>Input: Skewed Camera Photo with Shadows</b>
-      </td>
-      <td width="50%" align="center">
-        <img src="dataset/output_images/1792d3ba_test1.jpg" width="100%" alt="Perspective Corrected Output"/>
-        <br/><b>Output: Rectified & Binarized Scanned Document</b>
-      </td>
-    </tr>
-  </table>
-</div>
+| Layer | Technologies |
+| :--- | :--- |
+| Core Language | Python 3.10+ |
+| Computer Vision & Math | OpenCV, NumPy, Pillow, Scipy |
+| API Framework | FastAPI, Uvicorn, Pydantic |
+| Document Output | FPDF2, PyMuPDF |
+| Frontend Interface | Vanilla JavaScript, Tailwind CSS |
 
 ---
 
-## Local Execution Guide
+## Installation & Setup
 
 ```bash
+# Clone the repository
 git clone https://github.com/sohailahmed-bsrh/document-scanner-project.git
 cd document-scanner-project
+
+# Configure environment
 python -m venv venv
 venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
-python app.py --image dataset/input_images/mydoc1.jpg
+
+# Start the vision server
+python app.py
 ```
-
+Open `http://127.0.0.1:8000` in your web browser.
 ---
 
-## Author & Engineering Profile
+## Author & Contact Information
 
-<div align="center">
-  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="115" height="115" style="border-radius: 50%; border: 3px solid #5C3EE8;" alt="Sohail Ahmed"/>
-  <br/>
-  <h3>Sohail Ahmed</h3>
-  <p><strong>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</strong></p>
-  <p>Specialized in computer vision pipelines, deep neural architectures, and scalable machine learning systems.</p>
-
-  <p>
-    <a href="https://github.com/sohailahmed-bsrh" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=flat-square&logo=github" alt="GitHub"/>
-    </a>
-    <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-0284C7?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"/>
-    </a>
-    <a href="https://wa.me/923295619719" target="_blank">
-      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=flat-square&logo=whatsapp" alt="WhatsApp"/>
-    </a>
-    <a href="mailto:bsrh.tech@gmail.com">
-      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"/>
-    </a>
-  </p>
-</div>
-
----
-
-### License
-This repository is licensed under the [MIT License](LICENSE) - free for educational, commercial, and research benchmarking.
+<table width="100%">
+  <tr>
+    <td width="150" align="center" valign="middle">
+      <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="120" style="border-radius: 50%;" alt="Sohail Ahmed"/>
+    </td>
+    <td>
+      <h3>Sohail Ahmed</h3>
+      <p><strong>Senior Software Engineer & AI Systems Architect</strong></p>
+      <p>Specializing in Full-Stack AI Application Development, Computer Vision, Deep Learning Pipelines, and Scalable Automation Architectures.</p>
+      <p>
+        <a href="https://sohail.devsil.com"><strong>Portfolio Website</strong></a> | 
+        <a href="https://github.com/sohailahmed-bsrh"><strong>GitHub Profile</strong></a> | 
+        <a href="https://www.linkedin.com/in/sohail-ahmed-devsil/"><strong>LinkedIn</strong></a> | 
+        <a href="https://www.kaggle.com/sohail2411126"><strong>Kaggle</strong></a> | 
+        <a href="https://x.com/ahmed241126"><strong>Twitter/X</strong></a> | 
+        <a href="mailto:se906403@gmail.com"><strong>Email Contact</strong></a>
+      </p>
+    </td>
+  </tr>
+</table>
