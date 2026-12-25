@@ -759,7 +759,7 @@ function handleFile(file) {
       document.getElementById('imageDimLabel').textContent = `${res.width} × ${res.height} px`;
       drawCropCanvas();
       showToast(res.is_fallback ? 'Document not clearly detected. Adjust corners manually.' : 'Document corners detected automatically!', res.is_fallback ? 'info' : 'success');
-      
+
       // Auto-scan feature: if detection was successful, automatically scan
       if (!res.is_fallback) {
         setTimeout(runScan, 300); // Add a small delay for UI to settle

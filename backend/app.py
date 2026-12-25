@@ -60,6 +60,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 app = FastAPI(
     title="Basirah Document Scanner API",
     description="Production-grade API comparable to CamScanner, Adobe Scan, and Microsoft Lens.",
@@ -75,9 +77,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-OUTPUT_DIR = os.path.join("dataset", "output_images")
-INPUT_DIR = os.path.join("dataset", "input_images")
-HISTORY_FILE = os.path.join("dataset", "history.json")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+OUTPUT_DIR = os.path.join(DATA_DIR, "output_images")
+INPUT_DIR = os.path.join(DATA_DIR, "input_images")
+HISTORY_FILE = os.path.join(DATA_DIR, "history.json")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(INPUT_DIR, exist_ok=True)
@@ -112,7 +115,7 @@ def mat_to_base64(mat: np.ndarray, ext: str = ".jpg") -> str:
 
 @app.get("/")
 def read_root():
-    static_file = os.path.join("static", "index.html")
+    static_file = os.path.join(BASE_DIR, "static", "index.html")
     if os.path.exists(static_file):
         return FileResponse(static_file, media_type="text/html")
     return {"message": "Basirah Document Scanner API is running."}

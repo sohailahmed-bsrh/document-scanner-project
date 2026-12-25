@@ -1,4 +1,25 @@
+# Python environments and caches
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-venv/
-output/
+
+# JavaScript dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local scan data and generated media
+backend/data/*
+!backend/data/.gitkeep
+
+# Legacy OneDrive copies retained outside the project source tree
+/dataset/
+/screenshot/
+/Documents-Scanner/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

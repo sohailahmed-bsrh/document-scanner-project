@@ -1,174 +1,95 @@
 <div align="center">
 
-<h1>Document Scanner Pro Studio</h1>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:12233f,100:168e9a&height=170&section=header&text=Document%20Scanner&fontSize=48&fontColor=ffffff&animation=fadeIn" alt="Document Scanner project banner" />
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=800&size=22&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=800&lines=Advanced+Computer+Vision+%26+Image+Processing;100%25+On-Premise+Privacy+Architecture;Mathematical+Perspective+Rectification;Document+Digitization+Pipeline" alt="Typing Header" />
+### Computer vision scanning with a React interface and FastAPI service
 
-<p><strong>Enterprise-Grade On-Premise Computer Vision Document Digitization Engine</strong></p>
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](backend/requirements.txt)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/UI-React%20%2B%20Vite-61DAFB?logo=react&logoColor=20232a)](frontend/package.json)
 
-<p>
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=python,opencv,fastapi,js,html,css,github&theme=dark" alt="Skills" /></a>
-</p>
-
-<p>
-  <a href="#overview">Overview</a> &bull;
-  <a href="#system-architecture">Architecture</a> &bull;
-  <a href="#visual-showcase-gallery">Visual Gallery</a> &bull;
-  <a href="#core-capabilities">Capabilities</a> &bull;
-  <a href="#installation--setup">Installation</a> &bull;
-  <a href="#author--contact-information">Author</a>
-</p>
+[Source repository](https://github.com/sohailahmed-bsrh/document-scanner-project) · [Portfolio](https://sohail.devsil.com) · [LinkedIn](https://www.linkedin.com/in/sohail-ahmed-devsil/)
 
 </div>
 
----
 ## Overview
 
-Document Scanner Pro Studio is an on-premise computer vision application engineered to digitize physical documents with mathematical precision. Built using classical computer vision algorithms (OpenCV, NumPy) rather than remote cloud APIs, the system provides complete on-device data privacy, low-latency processing, and deterministic image transformations.
+A local document-scanning application that detects page boundaries, corrects perspective, applies image-enhancement filters, keeps a scan history, and exports multi-page PDFs. The React client calls a FastAPI backend under the same `/api` path.
 
-The processing pipeline applies LAB color space transformations, Canny edge detection, adaptive Gaussian thresholding, and affine perspective warps to detect document perimeters, rectify geometric skew, and produce publication-ready binarized scans.
+## Interface
 
----
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><strong>Scanner dashboard</strong><br /><img src="screenshots/Screenshot%202026-08-05%20150313.png" alt="Document scanner dashboard" width="420" /></td>
+      <td align="center"><strong>Perspective correction</strong><br /><img src="screenshots/Screenshot%202026-08-05%20150447.png" alt="Manual document perspective correction" width="420" /></td>
+    </tr>
+    <tr>
+      <td align="center"><strong>Scan history</strong><br /><img src="screenshots/Screenshot%202026-08-05%20150506.png" alt="Saved scan history" width="420" /></td>
+      <td align="center"><strong>Document preview</strong><br /><img src="screenshots/Screenshot%202026-08-05%20150524.png" alt="Document preview and controls" width="420" /></td>
+    </tr>
+  </table>
+</div>
 
-## Visual Showcase Gallery
+## Features
 
-### Application Interface & Interaction
-<table width="100%" align="center">
-  <tr>
-    <td width="50%" align="center"><b>Dashboard & Ingestion Zone</b><br><sub>Document file selection and high-resolution camera intake.</sub></td>
-    <td width="50%" align="center"><b>Interactive Quad Corner Warping</b><br><sub>Real-time spatial mapping with manual corner coordinates.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150313.png" alt="Dashboard Screen" width="460"/></td>
-    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150447.png" alt="Crop Screen" width="460"/></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><b>Scan History & Batch Operations</b><br><sub>Persistent history catalog with multi-page compilation.</sub></td>
-    <td width="50%" align="center"><b>Document Preview & Zoom Canvas</b><br><sub>High-resolution raster inspection of digitized documents.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150506.png" alt="History Screen" width="460"/></td>
-    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150524.png" alt="Preview Screen" width="460"/></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><b>Algorithmic Filter Controls</b><br><sub>Parametric adjustments for contrast, exposure, and sharpness.</sub></td>
-    <td width="50%" align="center"><b>PDF Batch Export Configuration</b><br><sub>Page order arrangement and PDF compilation settings.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150536.png" alt="Filter Controls" width="460"/></td>
-    <td align="center"><img src="screenshot/Screenshot%202026-08-05%20150552.png" alt="Export Config" width="460"/></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><b>Export Confirmation & File Download Modal</b><br><sub>Instant high-fidelity download of transformed documents.</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="screenshot/Screenshot%202026-08-05%20150609.png" alt="Download Modal" width="650"/></td>
-  </tr>
-</table>
+- Automatic document-corner detection and perspective correction
+- Manual corner adjustment in the browser
+- Rotation and image enhancement options
+- Scan history and sample images
+- PDF export for selected scans
 
-### Image Enhancement Output Benchmarks
-<table width="100%" align="center">
-  <tr>
-    <td width="50%" align="center"><b>Magic Color 2.0 Whitening</b><br><sub>Background illumination correction preserving ink integrity.</sub></td>
-    <td width="50%" align="center"><b>High-Contrast B&W (OCR-Ready)</b><br><sub>Adaptive Gaussian thresholding optimized for downstream text extraction.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="dataset/output_images/mydoc3_camscanner_magic_color.jpg" alt="Magic Color Output" width="460"/></td>
-    <td align="center"><img src="dataset/output_images/mydoc4_high_contrast_bandw.jpg" alt="High Contrast Output" width="460"/></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><b>Clean Original Rectification</b><br><sub>Perspective warp without destructive color remapping.</sub></td>
-    <td width="50%" align="center"><b>Grayscale Normalization</b><br><sub>Single-channel luminosity mapping for document archiving.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="dataset/output_images/mydoc1_magic_color.jpg" alt="Magic Color 1" width="460"/></td>
-    <td align="center"><img src="dataset/output_images/mydoc1_grayscale.jpg" alt="Grayscale 1" width="460"/></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><b>Multi-Filter Diagnostic Grid</b><br><sub>Direct comparative matrix of all algorithmic enhancement modes.</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="dataset/output_images/camscanner_grid_mydoc5.png" alt="Diagnostic Grid" width="750"/></td>
-  </tr>
-</table>
+## Project structure
 
----
-
-## System Architecture
-
-```mermaid
-flowchart TD
-    A[Camera Capture / Image File Upload] --> B[Preprocessing & LAB Color Space Transform]
-    B --> C[Bilateral Filtering & Canny Edge Detection]
-    C --> D[Contour Extraction & Quadrilateral Hull Sorting]
-    D --> E[Four-Point Perspective Warp Transformation]
-    E --> F[Adaptive Thresholding & CLAHE Color Enhancement]
-    F --> G[Multi-Page PDF Compiler & Local Storage]
-    F --> H[RESTful JSON & Binary Response Streaming]
+```text
+backend/
+  app.py                 FastAPI routes and application setup
+  scanner.py             Scan pipeline orchestration
+  utils/                 Detection, preprocessing, and enhancement helpers
+  static/                Optional static page served at /
+  data/                  Local scan inputs, outputs, and history
+  tests/                 Backend checks
+  requirements.txt
+frontend/                React and Vite application
+docs/                    Project notes
+screenshots/             Interface references
+README.md
+.gitignore
 ```
 
----
+## Run locally
 
-## Core Capabilities
+Use Python 3.10+ and Node.js 20+.
 
-- **Four-Tier Perimeter Detector**: Multi-stage detection combining morphological gradient filtering, Canny edge detection, and convex hull area evaluation to isolate document boundaries under skewed lighting.
-- **Perspective Rectification**: Automated four-point homography and affine warp mapping skew angles into standardized orthogonal document matrices.
-- **Interactive Spatial Coordinate Mapping**: Frontend HTML5 Canvas enables precise corner adjustment, passing normalized coordinate vectors to the FastAPI image processor.
-- **Mathematical Enhancement Modes**: Includes Magic Color Whitening, High-Contrast Binarization, Otsu Global Thresholding, and Adaptive Gaussian Binarization.
-
----
-
-## Technology Stack
-
-| Layer | Technologies |
-| :--- | :--- |
-| Core Language | Python 3.10+ |
-| Computer Vision & Math | OpenCV, NumPy, Pillow, Scipy |
-| API Framework | FastAPI, Uvicorn, Pydantic |
-| Document Output | FPDF2, PyMuPDF |
-| Frontend Interface | Vanilla JavaScript, Tailwind CSS |
-
----
-
-## Installation & Setup
+Start the API in one terminal:
 
 ```bash
-# Clone the repository
-git clone https://github.com/sohailahmed-bsrh/document-scanner-project.git
-cd document-scanner-project
-
-# Configure environment
-python -m venv venv
-venv\Scripts\activate
-
-# Install dependencies
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-
-# Start the vision server
-python app.py
+uvicorn app:app --reload --host 127.0.0.1 --port 8000
 ```
-Open `http://127.0.0.1:8000` in your web browser.
----
 
-## Author & Contact Information
+Start the frontend in another terminal:
 
-<table width="100%">
-  <tr>
-    <td width="150" align="center" valign="middle">
-      <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="120" style="border-radius: 50%;" alt="Sohail Ahmed"/>
-    </td>
-    <td>
-      <h3>Sohail Ahmed</h3>
-      <p><strong>Senior Software Engineer & AI Systems Architect</strong></p>
-      <p>Specializing in Full-Stack AI Application Development, Computer Vision, Deep Learning Pipelines, and Scalable Automation Architectures.</p>
-      <p>
-        <a href="https://sohail.devsil.com"><strong>Portfolio Website</strong></a> | 
-        <a href="https://github.com/sohailahmed-bsrh"><strong>GitHub Profile</strong></a> | 
-        <a href="https://www.linkedin.com/in/sohail-ahmed-devsil/"><strong>LinkedIn</strong></a> | 
-        <a href="https://www.kaggle.com/sohail2411126"><strong>Kaggle</strong></a> | 
-        <a href="https://x.com/ahmed241126"><strong>Twitter/X</strong></a> | 
-        <a href="mailto:se906403@gmail.com"><strong>Email Contact</strong></a>
-      </p>
-    </td>
-  </tr>
-</table>
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite serves the interface on port 3000 and proxies `/api` requests to `http://127.0.0.1:8000`. The health endpoint is `GET /api/health`.
+
+## Data and privacy
+
+Scans and history are stored under `backend/data/` during local use. Keep user scans and generated files out of Git. Configure a persistent private storage location before hosting the app for multiple users.
+
+## Author
+
+<div align="center">
+  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="92" alt="Sohail Ahmed's GitHub avatar" />
+  <br /><strong>Sohail Ahmed · AI Engineer and Data Scientist</strong><br />
+  <a href="mailto:sohail.bsrh@gmail.com">Email</a> · <a href="https://sohail.devsil.com">Portfolio</a> · <a href="https://github.com/sohailahmed-bsrh">GitHub</a>
+</div>

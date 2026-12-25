@@ -1,6 +1,6 @@
 """
 save.py
-=======
+-------
 
 Output persistence utilities for the Professional AI Document Scanner.
 
